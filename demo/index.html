@@ -61,15 +61,6 @@
   .tag-sunfire { background: var(--sunfire-light); color: var(--sunfire); }
   .tag-atlantis { background: var(--atlantis-light); color: var(--atlantis); }
 
-  /* Compare slider (conceptual) */
-  .compare-section { margin-top: 40px; }
-  .compare-section h2 { text-align: center; margin-bottom: 4px; }
-  .compare-container { position: relative; width: 100%; max-width: 800px; margin: 20px auto; border-radius: 12px; overflow: hidden; box-shadow: var(--shadow); border: 1px solid var(--border); background: #fff; }
-  .compare-overlay { position: absolute; top: 0; left: 0; width: 50%; height: 100%; overflow: hidden; border-right: 3px solid #fff; }
-  .compare-slider { position: absolute; top: 0; left: 50%; width: 40px; height: 100%; transform: translateX(-50%); cursor: ew-resize; z-index: 2; display: flex; align-items: center; justify-content: center; }
-  .compare-handle { width: 40px; height: 40px; border-radius: 50%; background: #fff; border: 3px solid #333; display: flex; align-items: center; justify-content: center; font-size: .9rem; box-shadow: 0 2px 8px rgba(0,0,0,.3); user-select: none; }
-  .compare-labels { display: flex; justify-content: space-between; margin-top: 8px; font-size: .82rem; color: var(--sub); max-width: 800px; margin-left: auto; margin-right: auto; }
-
   /* Chart area */
   .chart-wrap { position: relative; width: 100%; max-width: 800px; margin: 20px auto; }
   .chart-wrap svg { width: 100%; }
@@ -132,15 +123,22 @@
   .radar-legend-item.off { opacity: .35; border-color: #ddd; }
   .radar-legend-dot { width: 12px; height: 12px; border-radius: 50%; flex-shrink: 0; }
 
-  /* pH Degradation Animation */
-  .degrade-container { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; max-width: 800px; margin: 0 auto; }
-  .degrade-col { text-align: center; }
-  .degrade-col h4 { margin-bottom: 8px; }
-  .degrade-controls { display: flex; align-items: center; gap: 12px; justify-content: center; margin: 12px 0; }
-  .degrade-controls input[type=range] { width: 200px; accent-color: var(--sunfire); }
-  .btn-sm { padding: 6px 16px; border-radius: 16px; font-size: .8rem; font-weight: 600; cursor: pointer; border: 2px solid var(--border); background: var(--card); transition: .2s; }
-  .btn-sm:hover { border-color: #888; }
-  .btn-sm.active-btn { background: var(--sunfire); color: #fff; border-color: var(--sunfire); }
+  /* Lifetime Predictor */
+  .lifetime-wrap { display: grid; grid-template-columns: 260px 1fr; gap: 24px; max-width: 800px; margin: 0 auto; align-items: start; }
+  .lifetime-inputs { background: #f8f9fa; border-radius: 12px; padding: 20px; }
+  .lifetime-inputs label { display: block; font-weight: 600; font-size: .88rem; margin: 12px 0 4px; }
+  .lifetime-inputs input[type=range] { width: 100%; accent-color: var(--sunfire); }
+  .lifetime-inputs .range-val { font-size: .82rem; color: var(--sub); float: right; }
+  .lifetime-result { display: flex; flex-direction: column; gap: 12px; }
+  .lifetime-card { background: #fff; border-radius: 10px; padding: 16px 20px; box-shadow: var(--shadow); }
+  .lifetime-card h4 { margin-bottom: 2px; font-size: .95rem; }
+  .lifetime-big { font-size: 2rem; font-weight: 800; line-height: 1.2; }
+  .lifetime-sub { font-size: .8rem; color: var(--sub); margin-bottom: 8px; }
+  .lifetime-bar { background: #eee; border-radius: 6px; height: 10px; overflow: hidden; margin: 8px 0; }
+  .lifetime-bar-fill { height: 100%; border-radius: 6px; transition: width .4s ease; }
+  .lifetime-ratio { text-align: center; padding: 14px 20px; background: linear-gradient(135deg, #fff3e6, #fff); border: 2px solid var(--sunfire); border-radius: 10px; font-size: 1.05rem; max-width: 800px; margin: 16px auto 0; }
+  .lifetime-ratio span { font-size: 1.4rem; font-weight: 800; }
+  @media (max-width: 640px) { .lifetime-wrap { grid-template-columns: 1fr; } }
 
   /* Method Transfer */
   .transfer-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
@@ -306,7 +304,7 @@
     <div class="footnote">
       <b>⚠️ 数据说明：</b>PDF p.150 提供趋势图但未列出每个时间点的精确数值。上方曲线中各品牌数值为从图表曲线目测拟合，±3% 误差范围。
       关键结论——<b>"SunFire C18 在 100h 后保留时间仍保持 90% 以上，而竞品已大幅下降"</b>——从 PDF 图表趋势目测得出。<br>
-      <b>PDF 确认的对比品牌：</b>Phenomenex Luna C18(2)、ACE C18、GL Sciences Inertsil ODS-3、YMC-Pro C18、Zorbax Eclipse XDB C18、Purosphere RP-18E、HyPURITY Elite C18。
+      <b>PDF 耐久性图确认的对比品牌：</b>Phenomenex Luna C18(2)、ACE C18、GL Sciences Inertsil ODS-3、（拖尾因子图中另有其他竞品，见下方对应图表）
     </div>
 
     <!-- ====== 3. USP TAILING COMPARISON pH7 (FROM PDF CHART) ====== -->
@@ -331,7 +329,7 @@
       <span class="badge badge-est">⚠️ 图表目测拟合</span>
     </h2>
     <p style="text-align:center; color: var(--sub); margin-bottom: 8px;">
-      同为 pH7 条件，T3 在此项指标上全面碾压同类产品
+      同为 pH7 条件，T3 在此项指标上表现优异，明显优于同类产品
     </p>
     <div class="chart-wrap" style="max-width: 800px;">
       <svg viewBox="0 0 800 370" id="tailingAtlantis"></svg>
@@ -341,33 +339,7 @@
       <b>✅ PDF 确认：Aquasil C18 在该条件下 "Did not elute"（完全未洗脱）</b>——这在原始图表中以特殊方式标注。
     </div>
 
-    <!-- ====== 5. CONCEPTUAL CHROMATOGRAM SLIDER ====== -->
-    <h2 style="text-align:center; margin-top: 48px; margin-bottom: 4px;">
-      🖼️ 概念示意：100% 水相条件下 T3 vs 普通C18
-      <span class="badge badge-illus">ℹ️ 教学示意图</span>
-    </h2>
-    <p style="text-align:center; color: var(--sub); margin-bottom: 8px;">
-      拖拽中间滑块 ⇔ 对比保留行为 · 此谱图为教学示意，非实测原始数据
-    </p>
-    <div class="compare-container" id="compare1">
-      <canvas id="chromAtlantis" style="width:100%; height:300px; display:block;"></canvas>
-      <div class="compare-overlay" id="overlay1">
-        <canvas id="chromStandard" style="width:100%; height:300px; display:block; position:absolute; top:0; left:0;"></canvas>
-      </div>
-      <div class="compare-slider" id="slider1">
-        <div class="compare-handle">⇔</div>
-      </div>
-    </div>
-    <div class="compare-labels">
-      <span>🔱 <b>Atlantis T3</b> — 5个极性分析物完全保留并基线分离</span>
-      <span>❌ <b>普通C18</b> — 极性物在死体积处共流出（"相塌陷"效应）</span>
-    </div>
-    <div class="footnote footnote-illus">
-      <b>ℹ️ 示意图说明：</b>此色谱图为基于 Atlantis T3 产品技术特性的教学示意，用于形象化展示"100% 水相下普通C18 相塌陷 vs T3 保留"的概念。
-      峰形数据为模拟生成，非实测原始色谱图。PDF 原文（p.143）确认 T3 的 100% 水相兼容性并通过对比实验（vs Zorbax SB-Aq, Aquasil C18, Synergi Polar-RP 等）验证了其优势。
-    </div>
-
-    <!-- ====== 6. KEY TAKEAWAY TABLE ====== -->
+    <!-- ====== 5. KEY TAKEAWAY TABLE ====== -->
     <h2 style="text-align:center; margin-top: 48px;">🎯 两产品定位一句话总结</h2>
     <div class="choice-grid" style="margin-top: 16px;">
       <div class="spec-card hl-sunfire" style="text-align:center;">
@@ -375,38 +347,14 @@
         <h3 style="color:var(--sunfire);">SunFire</h3>
         <p style="font-size:1.1rem; font-weight:600;">实验室的"耐酸战士"</p>
         <p style="color:var(--sub);">低pH条件下寿命显著优于竞品<br>碱性化合物峰形业内领先<br>批次重现性可靠，QC 首选</p>
-        <p style="margin-top:8px; font-size:.82rem; color:var(--sub);">
-          典型客户：方法开发部门 · QC 实验室 · 合同研究组织 (CRO)
-        </p>
       </div>
       <div class="spec-card hl-atlantis" style="text-align:center;">
         <div style="font-size:3rem;">🔱</div>
         <h3 style="color:var(--atlantis);">Atlantis</h3>
         <p style="font-size:1.1rem; font-weight:600;">分离难题的"万能钥匙"</p>
-        <p style="color:var(--sub);">唯一真正兼容 100% 水相的 C18<br>极性化合物不再"死体积洗脱"<br>HILIC 覆盖糖/氨基酸等反相盲区</p>
-        <p style="margin-top:8px; font-size:.82rem; color:var(--sub);">
-          典型客户：代谢组学 · 环境分析 · 极性药物研发 · 食品检测
-        </p>
+        <p style="color:var(--sub);">可兼容 100% 水相的 C18<br>极性化合物不再"死体积洗脱"<br>HILIC 覆盖糖/氨基酸等反相盲区</p>
       </div>
     </div>
-
-    <!-- ====== 7. SUGGESTED PROMO COPY ====== -->
-    <h2 style="text-align:center; margin-top: 48px;">📝 建议宣传文案（可直接用于H5/公众号）</h2>
-    <div class="choice-grid" style="margin-top: 16px;">
-      <div class="spec-card" style="background: var(--sunfire-light);">
-        <p style="font-weight:700; color:var(--sunfire); font-size:1.05rem;">标题：你的C18柱又"英年早逝"了吗？</p>
-        <p style="margin-top:8px;">低pH条件下，普通C18键合相会快速水解脱落——保留时间漂移、峰形劣化、柱效暴跌。</p>
-        <p style="margin-top:8px;"><b>SunFire C18：80°C 下 1% TFA 连续冲洗 100 小时后，保留时间仍保持 90% 以上（PDF 图表趋势），竞品已大幅衰减。</b></p>
-        <p style="margin-top:8px; color:var(--sub);">SunFire 在低pH下寿命远超竞品，柱子换得少=省钱省事。从换一根真正耐酸的柱子开始。</p>
-      </div>
-      <div class="spec-card" style="background: var(--atlantis-light);">
-        <p style="font-weight:700; color:var(--atlantis); font-size:1.05rem;">标题：极性代谢物"不见了"？不是没有，是柱子没留住。</p>
-        <p style="margin-top:8px;">常规C18在 >90% 水相中会发生"固定相塌陷"——极性分析物与流动相一起在死体积冲出，毫无保留。</p>
-        <p style="margin-top:8px;"><b>Atlantis T3：从 100% 水相到 100% 有机相，全程稳定。极性物一个不漏。</b></p>
-        <p style="margin-top:8px; color:var(--sub);">在 pH7 条件下，阿米替林拖尾因子全场最优——连 Aquasil C18 都完全洗脱不出的条件下，T3 依然峰形对称。</p>
-      </div>
-    </div>
-
     <!-- ====== QUICK NAV ====== -->
     <hr class="section-divider">
     <h2 style="text-align:center; margin-bottom: 4px;">🧰 更多交互工具</h2>
@@ -414,7 +362,7 @@
     <div class="quick-nav">
       <a href="#roiCalc">💰 ROI 成本计算器</a>
       <a href="#radarChart">📊 五维雷达对比</a>
-      <a href="#degradeAnim">🎬 pH 降解动画</a>
+      <a href="#lifetimePredictor">🔬 寿命预测器</a>
       <a href="#methodTransfer">🔄 方法转移计算</a>
     </div>
 
@@ -479,36 +427,47 @@
       分数基于 PDF 数据综合加权，用于横向对比参考。
     </div>
 
-    <!-- ====== 10. pH DEGRADATION ANIMATION ====== -->
-    <hr class="section-divider" id="degradeAnim">
-    <h2 style="text-align:center; margin-bottom: 4px;">🎬 低pH键合相降解模拟 <span class="badge badge-illus">ℹ️ 概念动画</span></h2>
-    <p style="text-align:center; color: var(--sub); margin-bottom: 8px;">
-      直观展示为什么 SunFire 在酸性条件下比普通 C18 更耐用
+    <!-- ====== 10. COLUMN LIFETIME PREDICTOR ====== -->
+    <hr class="section-divider" id="lifetimePredictor">
+    <h2 style="text-align:center; margin-bottom: 4px;">🔬 色谱柱寿命预测器 <span class="badge badge-est">⚠️ 模型估算</span></h2>
+    <p style="text-align:center; color: var(--sub); margin-bottom: 24px;">
+      基于 PDF p.150 加速老化数据 · 调整条件对比 SunFire 与竞品预估寿命
     </p>
-    <div class="degrade-controls">
-      <button class="btn-sm active-btn" id="btnPlay" onclick="toggleDegrade()">▶ 播放</button>
-      <button class="btn-sm" onclick="resetDegrade()">↺ 重置</button>
-      <span style="font-size:.82rem;color:var(--sub);">pH:</span>
-      <span style="font-weight:700;color:#c0392b;font-size:.82rem;" id="degradePHLabel">2.0</span>
-      <span style="font-size:.82rem;color:var(--sub);">时间:</span>
-      <span style="font-weight:700;font-size:.82rem;" id="degradeTimeLabel">0h</span>
-    </div>
-    <div class="degrade-container">
-      <div class="degrade-col">
-        <h4 style="color:var(--sunfire);">☀️ SunFire C18 — 高键合密度</h4>
-        <canvas id="degradeSunfire" style="width:100%;max-width:340px;height:300px;border-radius:12px;background:#fff;border:1px solid var(--border);"></canvas>
-        <p style="font-size:.78rem;color:var(--sub);margin-top:4px;">键合相覆盖率 16%C · 耐酸端基封尾 · 链脱落缓慢</p>
+    <div class="lifetime-wrap">
+      <div class="lifetime-inputs">
+        <label>流动相 pH <span class="range-val" id="ltPHVal">pH 2.0</span></label>
+        <input type="range" min="1" max="8" value="2" step="0.5" id="ltPH" oninput="updateLifetime()">
+        <label>柱温 <span class="range-val" id="ltTempVal">80 °C</span></label>
+        <input type="range" min="30" max="80" value="80" step="5" id="ltTemp" oninput="updateLifetime()">
+        <label>对比竞品</label>
+        <select id="ltCompetitor" onchange="updateLifetime()" style="width:100%;padding:8px;border:1px solid var(--border);border-radius:6px;font-size:.85rem;">
+          <option value="luna">Phenomenex Luna C18(2)</option>
+          <option value="ace">ACE C18</option>
+          <option value="inertsil">GL Sci. Inertsil ODS-3</option>
+          <option value="zorbax">Agilent Zorbax Eclipse XDB</option>
+          <option value="generic">通用品牌 C18</option>
+        </select>
       </div>
-      <div class="degrade-col">
-        <h4 style="color:#888;">🧪 普通 C18 — 标准键合密度</h4>
-        <canvas id="degradeGeneric" style="width:100%;max-width:340px;height:300px;border-radius:12px;background:#fff;border:1px solid var(--border);"></canvas>
-        <p style="font-size:.78rem;color:var(--sub);margin-top:4px;">键合相覆盖率 10-12%C · 常规封尾 · 链快速脱落</p>
+      <div class="lifetime-result">
+        <div class="lifetime-card" style="border-left:4px solid var(--sunfire);">
+          <h4 style="color:var(--sunfire);">☀️ SunFire C18</h4>
+          <div class="lifetime-big" style="color:var(--sunfire);" id="sfLifetime">~730 h</div>
+          <div class="lifetime-sub" id="sfInjections">≈ 1,460 针（30min/针）</div>
+          <div class="lifetime-bar"><div class="lifetime-bar-fill" id="sfBar" style="width:100%;background:var(--sunfire);"></div></div>
+        </div>
+        <div class="lifetime-card" id="compCard" style="border-left:4px solid #8e44ad;">
+          <h4 style="color:#8e44ad;" id="compLabel">🧪 Luna C18(2)</h4>
+          <div class="lifetime-big" style="color:#8e44ad;" id="compLifetime">~55 h</div>
+          <div class="lifetime-sub" id="compInjections">≈ 110 针（30min/针）</div>
+          <div class="lifetime-bar"><div class="lifetime-bar-fill" id="compBar" style="width:7.5%;background:#8e44ad;"></div></div>
+        </div>
       </div>
     </div>
-    <div class="footnote footnote-illus" style="max-width:800px;margin:12px auto;">
-      <b>ℹ️ 概念说明：</b>此动画为 SunFire 低pH稳定性的概念示意。黄色线条代表 C18 键合相链。
-      低 pH（~2.0，80°C）条件下，普通 C18 的键合相快速水解脱落（保留时间下降），而 SunFire 的高密度键合和专利封尾技术显著延缓此过程。
-      PDF p.150 加速老化图表趋势显示：SunFire 100h 后保留仍 >90%，而竞品已显著下降。
+    <div class="lifetime-ratio" id="lifetimeRatio">
+      💡 SunFire C18 寿命约为 <span style="color:var(--sunfire);" id="ratioNum">13.3</span> 倍
+    </div>
+    <div class="footnote" style="max-width:800px;margin:12px auto;">
+      <b>⚠️ 模型说明：</b>参考寿命值是从 PDF p.150 耐久性图（1% TFA, 80°C）中 100h 保留率数据线性外推至柱效降至 80% 的估算值，非 PDF 实测值。温度影响按 Arrhenius 近似（每 10°C 降解速率翻倍），pH 按 [H⁺] 近似（每降 1 pH 降解速率翻倍）。柱效降至初始 80% 为寿命终点，单针假设 30 min。实际寿命受缓冲盐、压力、基质等多因素影响。
     </div>
 
     <!-- ====== 11. METHOD TRANSFER CALCULATOR ====== -->
@@ -545,7 +504,7 @@
       </div>
     </div>
     <div class="footnote" style="max-width:800px;margin:12px auto;">
-      <b>✅ 公式说明：</b>F₂ = F₁ × (d₂²/d₁²) · tG₂ = tG₁ × (dc₂²/dc₁²) × (L₂/L₁) × (dp₂/dp₁) × (F₁/F₂)。
+      <b>✅ 公式说明：</b>F₂ = F₁ × (d₂²/d₁²) · tG₂ = tG₁ × (L₂/L₁)。
       这是色谱方法转移的标准等比缩放公式（USP 方法转移通则参考）。实际应用中建议微调 ±10% 以优化分离。
     </div>
 
@@ -604,7 +563,7 @@ function showResult() {
     else                     { particle = '5 μm';  colDim = '19 × 150 mm OBD';   pn = '186002568'; }
   } else if (ch === 'aqueous') {
     product = 'Atlantis'; badge = '🔱'; tagClass = 'tag-atlantis'; chemistry = 'T3';
-    desc = 'Atlantis T3 是唯一真正能在<b>100% 水相</b>下稳定工作的 C18 色谱柱。普通 C18 在高水相下会发生"相塌陷"导致极性分析物完全不保留，T3 独特的键合技术彻底解决了这个问题。是代谢组学、极性药物分析的利器。';
+    desc = 'Atlantis T3 能在<b>100% 水相</b>条件下稳定工作，普通 C18 在高水相下易发生"相塌陷"导致极性分析物完全不保留。T3 的三键键合技术有效解决了高水相兼容性问题。是代谢组学、极性药物分析的利器。';
     if (ins === 'hplc')      { particle = '5 μm';  colDim = '4.6 × 150 mm';     pn = '186003747'; }
     else if (ins === 'uhplc'){ particle = '3 μm';  colDim = '2.1 × 100 mm';     pn = '186003718'; }
     else                     { particle = '5 μm';  colDim = '19 × 100 mm OBD';   pn = '186003697'; }
@@ -644,7 +603,6 @@ function showResult() {
     { name:'Phenomenex Luna C18(2)',   color:'#8e44ad', data:[100,97,93,89,85,82,79,76,73,70,68], w:2 },
     { name:'ACE C18',                  color:'#2980b9', data:[100,96,91,87,83,79,75,72,68,65,62], w:2 },
     { name:'GL Sci. Inertsil ODS-3',   color:'#c0392b', data:[100,96,91,86,81,77,73,69,66,63,61], w:2 },
-    { name:'Agilent Zorbax Eclipse XDB', color:'#27ae60', data:[100,98,95,92,89,86,82,79,76,73,70], w:2 },
   ];
 
   // Helper: map data value (60-110 range) to Y coordinate
@@ -706,7 +664,7 @@ function showResult() {
   });
 
   // Annotation
-  html += `<text x="${pad.l + pw}" y="${yPos(97) - 8}" text-anchor="end" font-size="11" fill="#E8750C" font-weight="bold">SunFire ~98% @ 100h ⚠️ 目测</text>`;
+  html += `<text x="${pad.l + pw}" y="${yPos(97) - 8}" text-anchor="end" font-size="11" fill="#E8750C" font-weight="bold">SunFire >95% @ 100h ⚠️ 目测</text>`;
 
   svg.innerHTML = html;
 })();
@@ -804,112 +762,7 @@ function showResult() {
   svg.innerHTML = html;
 })();
 
-// ==================== CHROMATOGRAM CANVAS (SIMULATED FOR DEMO) ====================
-function drawChrom(canvas, data, color, label) {
-  const ctx = canvas.getContext('2d');
-  const container = canvas.parentElement;
-  const W = container.clientWidth || 800;
-  const H = 300;
-  canvas.width = W; canvas.height = H;
-  const pad = {t:30, r:20, b:55, l:55};
-  const pw = W - pad.l - pad.r, ph = H - pad.t - pad.b;
-
-  ctx.clearRect(0,0,W,H);
-
-  // Grid
-  ctx.strokeStyle='#eee'; ctx.lineWidth=1;
-  for (let i=0;i<=5;i++) {
-    const y=pad.t+ph*i/5;
-    ctx.beginPath(); ctx.moveTo(pad.l,y); ctx.lineTo(W-pad.r,y); ctx.stroke();
-  }
-  // Axes
-  ctx.strokeStyle='#bbb'; ctx.lineWidth=1.5;
-  ctx.beginPath(); ctx.moveTo(pad.l,pad.t); ctx.lineTo(pad.l,H-pad.b); ctx.stroke();
-  ctx.beginPath(); ctx.moveTo(pad.l,H-pad.b); ctx.lineTo(W-pad.r,H-pad.b); ctx.stroke();
-
-  // X labels
-  ctx.fillStyle='#888'; ctx.font='11px "Microsoft YaHei", sans-serif'; ctx.textAlign='center';
-  for (let i=0;i<=6;i++) {
-    const x=pad.l+pw*i/6;
-    ctx.fillText(i*2+'', x, H-pad.b+16);
-  }
-  ctx.fillText('时间 (min) — 示意图', W/2, H-6);
-
-  // Data
-  ctx.strokeStyle=color; ctx.lineWidth=2.5; ctx.beginPath();
-  data.forEach((pt,i)=>{
-    const x=pad.l+pw*i/(data.length-1), y=pad.t+ph*(1-pt.y);
-    if(i===0) ctx.moveTo(x,y); else ctx.lineTo(x,y);
-  });
-  ctx.stroke();
-
-  // Fill
-  ctx.globalAlpha=0.12; ctx.fillStyle=color;
-  ctx.lineTo(pad.l+pw, H-pad.b); ctx.lineTo(pad.l, H-pad.b); ctx.fill();
-  ctx.globalAlpha=1;
-
-  // Label
-  ctx.fillStyle=color; ctx.font='bold 13px "Microsoft YaHei", sans-serif'; ctx.textAlign='left';
-  ctx.fillText(label, pad.l+10, pad.t+18);
-
-  // "示意图" watermark
-  ctx.fillStyle='rgba(0,0,0,0.06)'; ctx.font='bold 40px "Microsoft YaHei", sans-serif'; ctx.textAlign='center';
-  ctx.fillText('示 意 图', W/2, H/2+10);
-}
-
-// Simulated data for Atlantis T3 (5 well-resolved polar analyte peaks)
-const atlantisData = [
-  {y:0},{y:0.01},{y:0.03},{y:0.06},{y:0.12},{y:0.2},{y:0.35},{y:0.52},{y:0.65},{y:0.72},
-  {y:0.7},{y:0.58},{y:0.4},{y:0.25},{y:0.15},{y:0.1},{y:0.08},{y:0.12},{y:0.22},{y:0.38},
-  {y:0.56},{y:0.7},{y:0.73},{y:0.65},{y:0.5},{y:0.32},{y:0.18},{y:0.1},{y:0.06},{y:0.08},
-  {y:0.15},{y:0.3},{y:0.48},{y:0.62},{y:0.68},{y:0.62},{y:0.48},{y:0.3},{y:0.18},{y:0.1},
-  {y:0.06},{y:0.08},{y:0.16},{y:0.32},{y:0.5},{y:0.64},{y:0.7},{y:0.66},{y:0.52},{y:0.35},
-  {y:0.2},{y:0.1},{y:0.05},{y:0.06},{y:0.14},{y:0.28},{y:0.45},{y:0.58},{y:0.64},{y:0.6},
-  {y:0.48},{y:0.32},{y:0.18},{y:0.08},{y:0.04},{y:0.02},{y:0.01},{y:0}
-];
-
-// Simulated data for standard C18 (phase collapse — all peaks co-elute at void)
-const standardData = [
-  {y:0},{y:0.02},{y:0.05},{y:0.1},{y:0.2},{y:0.35},{y:0.5},{y:0.38},{y:0.15},{y:0.05},
-  {y:0.03},{y:0.02},{y:0.03},{y:0.04},{y:0.05},{y:0.04},{y:0.03},{y:0.02},{y:0.01},{y:0.01},
-  {y:0.01},{y:0.01},{y:0.01},{y:0.02},{y:0.04},{y:0.08},{y:0.12},{y:0.1},{y:0.06},{y:0.03},
-  {y:0.02},{y:0.01},{y:0.01},{y:0.01},{y:0.01},{y:0.01},{y:0.01},{y:0.01},{y:0.01},{y:0.01},
-  {y:0.01},{y:0.01},{y:0.01},{y:0.02},{y:0.04},{y:0.07},{y:0.06},{y:0.03},{y:0.02},{y:0.01},
-  {y:0.01},{y:0.01},{y:0.01},{y:0.01},{y:0.01},{y:0.01},{y:0.01},{y:0.01},{y:0.01},{y:0.01},
-  {y:0.01},{y:0.01},{y:0.01},{y:0.01},{y:0.01},{y:0.01},{y:0.01},{y:0}
-];
-
-function drawBothChroms() {
-  drawChrom(document.getElementById('chromAtlantis'), atlantisData, '#006994', 'Atlantis T3 — 5个极性分析物完全保留 ✓');
-  drawChrom(document.getElementById('chromStandard'), standardData, '#c0392b', '普通C18 — "相塌陷"，极性物共流出 ✗');
-}
-window.addEventListener('load', drawBothChroms);
-window.addEventListener('resize', drawBothChroms);
-
-// ==================== COMPARISON SLIDER ====================
-(function() {
-  const overlay = document.getElementById('overlay1');
-  const slider = document.getElementById('slider1');
-  const container = document.getElementById('compare1');
-  let dragging = false;
-
-  function setPos(clientX) {
-    const rect = container.getBoundingClientRect();
-    let pct = (clientX - rect.left) / rect.width;
-    pct = Math.max(0.05, Math.min(0.95, pct));
-    overlay.style.width = (pct*100) + '%';
-    slider.style.left = (pct*100) + '%';
-  }
-
-  slider.addEventListener('mousedown', e => { dragging=true; e.preventDefault(); });
-  slider.addEventListener('touchstart', () => { dragging=true; });
-  document.addEventListener('mousemove', e => { if(dragging) setPos(e.clientX); });
-  document.addEventListener('touchmove', e => { if(dragging) setPos(e.touches[0].clientX); });
-  document.addEventListener('mouseup', () => { dragging=false; });
-  document.addEventListener('touchend', () => { dragging=false; });
-})();
-
-// ==================== 8. ROI CALCULATOR ====================
+// ==================== 5. ROI CALCULATOR ====================
 function updateROI() {
   const cols = parseInt(document.getElementById('colCount').value);
   const ph = parseFloat(document.getElementById('workPH').value);
@@ -1044,155 +897,75 @@ updateROI(); // initial call
   drawRadar();
 })();
 
-// ==================== 10. pH DEGRADATION ANIMATION ====================
-(function() {
-  const canvasSF = document.getElementById('degradeSunfire');
-  const canvasGen = document.getElementById('degradeGeneric');
-  let animFrame, degradeTime = 0, playing = false;
-  const MAX_TIME = 100; // hours
+// ==================== 10. COLUMN LIFETIME PREDICTOR ====================
+// Estimated lifetimes (hours to 80% retention) at pH=2, T=80°C — extrapolated from PDF p.150 chart (% retention at 100h), NOT measured values from PDF
+const LIFETIME_REF = {
+  sunfire: 730,    // 97% at 100h → ~730h to 80%
+  luna:    55,     // 68% at 100h → ~55h to 80%
+  ace:     43,     // 62% at 100h → ~43h to 80%
+  inertsil: 40,    // 61% at 100h → ~40h to 80%
+  zorbax:  54,     // 70% at 100h → ~54h to 80%
+  generic:  35,    // ~58% at 100h → ~35h to 80%
+};
 
-  function drawParticle(canvas, chainsRemaining, color, label) {
-    const ctx = canvas.getContext('2d');
-    const W = canvas.width = canvas.offsetWidth || 340;
-    const H = canvas.height = 300;
-    ctx.clearRect(0, 0, W, H);
+const COMPETITOR_INFO = {
+  luna:    { name: 'Phenomenex Luna C18(2)',   color: '#8e44ad' },
+  ace:     { name: 'ACE C18',                  color: '#2980b9' },
+  inertsil:{ name: 'GL Sci. Inertsil ODS-3',   color: '#c0392b' },
+  zorbax:  { name: 'Agilent Zorbax Eclipse XDB', color: '#27ae60' },
+  generic: { name: '通用品牌 C18',              color: '#888' },
+};
 
-    const cx = W / 2, cy = H / 2, particleR = 55;
+function updateLifetime() {
+  const pH = parseFloat(document.getElementById('ltPH').value);
+  const temp = parseInt(document.getElementById('ltTemp').value);
+  const comp = document.getElementById('ltCompetitor').value;
 
-    // Silica particle body
-    const grad = ctx.createRadialGradient(cx - 8, cy - 8, particleR * 0.1, cx, cy, particleR);
-    grad.addColorStop(0, '#f5f5f5');
-    grad.addColorStop(0.6, '#dcdcdc');
-    grad.addColorStop(1, '#b0b0b0');
-    ctx.fillStyle = grad;
-    ctx.beginPath(); ctx.arc(cx, cy, particleR, 0, Math.PI * 2); ctx.fill();
-    ctx.strokeStyle = '#999'; ctx.lineWidth = 2;
-    ctx.beginPath(); ctx.arc(cx, cy, particleR, 0, Math.PI * 2); ctx.stroke();
+  document.getElementById('ltPHVal').textContent = 'pH ' + pH.toFixed(1);
+  document.getElementById('ltTempVal').textContent = temp + ' °C';
 
-    // Pores (small circles on surface)
-    ctx.fillStyle = '#bbb';
-    for (let a = 0; a < Math.PI * 2; a += Math.PI / 6) {
-      const px = cx + (particleR - 6) * Math.cos(a);
-      const py = cy + (particleR - 6) * Math.sin(a);
-      ctx.beginPath(); ctx.arc(px, py, 4, 0, Math.PI * 2); ctx.fill();
-    }
+  // Temperature factor: every 10°C drop doubles lifetime (Arrhenius ~2x per 10°C)
+  const tempFactor = Math.pow(2, (80 - temp) / 10);
+  // pH factor: each pH unit above 2 halves degradation rate (~ [H+] ratio)
+  const phFactor = Math.pow(2, (2 - pH));
 
-    // C18 bonded phase chains as lines radiating outward
-    const totalChains = 72;
-    const visibleChains = Math.floor(totalChains * chainsRemaining);
-    const brokenChains = totalChains - visibleChains;
+  const sfLifetime = Math.min(LIFETIME_REF.sunfire * tempFactor * phFactor, 50000);
+  const compLifetime = Math.min(LIFETIME_REF[comp] * tempFactor * phFactor, 50000);
+  const ratio = compLifetime > 0 ? (sfLifetime / compLifetime).toFixed(1) : '∞';
+  const barPct = Math.min((compLifetime / sfLifetime) * 100, 100);
 
-    for (let i = 0; i < totalChains; i++) {
-      const angle = (i / totalChains) * Math.PI * 2;
-      const baseX = cx + particleR * Math.cos(angle);
-      const baseY = cy + particleR * Math.sin(angle);
-      const chainLen = 18 + Math.sin(i * 1.7) * 6; // varied chain lengths
-
-      if (i < visibleChains) {
-        // Intact chain - zigzag line
-        ctx.strokeStyle = chainsRemaining > 0.5 ? color : '#e67e22';
-        ctx.lineWidth = chainsRemaining > 0.5 ? 2 : 1.5;
-        ctx.beginPath();
-        ctx.moveTo(baseX, baseY);
-        const midX = baseX + (chainLen * 0.5) * Math.cos(angle);
-        const midY = baseY + (chainLen * 0.5) * Math.sin(angle);
-        const endX = baseX + chainLen * Math.cos(angle);
-        const endY = baseY + chainLen * Math.sin(angle);
-        ctx.lineTo(midX + 3 * Math.cos(angle + Math.PI/2), midY + 3 * Math.sin(angle + Math.PI/2));
-        ctx.lineTo(endX, endY);
-        ctx.stroke();
-
-        // Small dot at chain tip
-        ctx.fillStyle = color;
-        ctx.beginPath(); ctx.arc(endX, endY, 2, 0, Math.PI * 2); ctx.fill();
-      } else {
-        // Broken/detached chain fragment (floating away)
-        const drift = (i - visibleChains) * 0.4;
-        const fragX = baseX + (chainLen * 0.3) * Math.cos(angle) + drift * Math.cos(angle + 0.5);
-        const fragY = baseY + (chainLen * 0.3) * Math.sin(angle) + drift * Math.sin(angle + 0.5);
-        ctx.strokeStyle = 'rgba(180,180,180,0.5)';
-        ctx.lineWidth = 1;
-        ctx.beginPath();
-        ctx.moveTo(baseX, baseY);
-        ctx.lineTo(fragX, fragY);
-        ctx.stroke();
-      }
-    }
-
-    // Label
-    ctx.fillStyle = '#333';
-    ctx.font = 'bold 12px "Microsoft YaHei", sans-serif';
-    ctx.textAlign = 'center';
-    ctx.fillText(label, cx, H - 20);
-
-    // Chain remaining %
-    const pct = Math.round(chainsRemaining * 100);
-    ctx.fillStyle = chainsRemaining > 0.5 ? '#27ae60' : '#e74c3c';
-    ctx.font = 'bold 18px "Microsoft YaHei", sans-serif';
-    ctx.fillText('键合相保留: ' + pct + '%', cx, H - 44);
+  // Format lifetime
+  function fmtHours(h) {
+    if (h >= 10000) return '~' + (h / 1000).toFixed(1) + 'k h';
+    if (h >= 1000) return '~' + (h / 1000).toFixed(2) + 'k h';
+    return '~' + Math.round(h) + ' h';
   }
 
-  function getChainsRemaining(time, isSunfire) {
-    // SunFire degrades much slower (PDF chart trend: SunFire stays ~98% at 100h, competitors drop to 60-70%)
-    const sunfireRate = 0.0008;   // ~92% at 100h
-    const genericRate = 0.008;    // ~45% at 100h
-    const rate = isSunfire ? sunfireRate : genericRate;
-    return Math.max(0.05, 1 - rate * time);
+  // Injections (30 min per run)
+  function fmtInjections(h) {
+    const n = Math.round(h / 0.5);
+    if (n >= 10000) return '≈ ' + (n / 1000).toFixed(1) + 'k 针';
+    return '≈ ' + n.toLocaleString() + ' 针';
   }
 
-  function renderDegrade() {
-    const sfRemain = getChainsRemaining(degradeTime, true);
-    const genRemain = getChainsRemaining(degradeTime, false);
+  const info = COMPETITOR_INFO[comp];
 
-    drawParticle(canvasSF, sfRemain, '#E8750C', 'SunFire C18');
-    drawParticle(canvasGen, genRemain, '#888', '普通 C18');
+  document.getElementById('sfLifetime').textContent = fmtHours(sfLifetime);
+  document.getElementById('sfInjections').textContent = fmtInjections(sfLifetime) + '（30min/针）';
+  document.getElementById('sfBar').style.width = '100%';
 
-    document.getElementById('degradeTimeLabel').textContent = Math.round(degradeTime) + 'h';
-    document.getElementById('degradePHLabel').textContent =
-      degradeTime > 0 ? (2.0 + degradeTime * 0.005).toFixed(1) : '2.0';
-  }
+  document.getElementById('compLabel').textContent = '🧪 ' + info.name;
+  document.getElementById('compLabel').style.color = info.color;
+  document.getElementById('compLifetime').textContent = fmtHours(compLifetime);
+  document.getElementById('compLifetime').style.color = info.color;
+  document.getElementById('compInjections').textContent = fmtInjections(compLifetime) + '（30min/针）';
+  document.getElementById('compBar').style.width = barPct.toFixed(1) + '%';
+  document.getElementById('compBar').style.background = info.color;
+  document.getElementById('compCard').style.borderLeftColor = info.color;
 
-  function animateDegrade() {
-    if (!playing) return;
-    degradeTime += 0.3;
-    if (degradeTime >= MAX_TIME) {
-      degradeTime = MAX_TIME;
-      playing = false;
-      document.getElementById('btnPlay').textContent = '▶ 播放';
-      document.getElementById('btnPlay').classList.remove('active-btn');
-    }
-    renderDegrade();
-    if (playing) animFrame = requestAnimationFrame(animateDegrade);
-  }
-
-  window.toggleDegrade = function() {
-    playing = !playing;
-    const btn = document.getElementById('btnPlay');
-    if (playing) {
-      btn.textContent = '⏸ 暂停';
-      btn.classList.add('active-btn');
-      if (degradeTime >= MAX_TIME) { degradeTime = 0; renderDegrade(); }
-      animateDegrade();
-    } else {
-      btn.textContent = '▶ 播放';
-      btn.classList.remove('active-btn');
-      if (animFrame) cancelAnimationFrame(animFrame);
-    }
-  };
-
-  window.resetDegrade = function() {
-    playing = false;
-    if (animFrame) cancelAnimationFrame(animFrame);
-    degradeTime = 0;
-    document.getElementById('btnPlay').textContent = '▶ 播放';
-    document.getElementById('btnPlay').classList.remove('active-btn');
-    renderDegrade();
-  };
-
-  // Initial render
-  setTimeout(renderDegrade, 200);
-  window.addEventListener('resize', renderDegrade);
-})();
+  document.getElementById('ratioNum').textContent = ratio;
+}
+updateLifetime(); // initial call
 
 // ==================== 11. METHOD TRANSFER CALCULATOR ====================
 function calcTransfer() {
@@ -1205,12 +978,15 @@ function calcTransfer() {
   const newID = parseFloat(document.getElementById('newID').value) || 2.1;
   const newDP = parseFloat(document.getElementById('newDP').value) || 2.5;
 
-  // Flow rate scaling: F2 = F1 * (dc2²/dc1²) * (dp1/dp2)
+  // Flow rate scaling: F₂ = F₁ × (dc₂²/dc₁²)
   const flowRatio = (newID * newID) / (oldID * oldID);
   const newFlow = oldFlow * flowRatio;
 
-  // Gradient time scaling
-  const newTG = oldTG * flowRatio * (newL / oldL) * (newDP / oldDP);
+  // Gradient time: keep gradient volume ∝ column volume
+  // tG₂ = tG₁ × (F₁/F₂) × (dc₂²/dc₁²) × (L₂/L₁)
+  //   → substitute F₂ = F₁ × dc₂²/dc₁² → F₁/F₂ = dc₁²/dc₂²
+  //   → tG₂ = tG₁ × (L₂/L₁)
+  const newTG = oldTG * (newL / oldL);
 
   // Column volume ratio (for reference)
   const oldVol = Math.PI * (oldID/2)**2 * oldL;
