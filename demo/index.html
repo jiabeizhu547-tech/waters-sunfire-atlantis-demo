@@ -304,8 +304,8 @@
       <svg viewBox="0 0 750 340" id="durabilityChart"></svg>
     </div>
     <div class="footnote">
-      <b>⚠️ 数据说明：</b>PDF 原文提供趋势图（p.150）但未列出每个时间点的精确数值。上方曲线中各品牌在每个 10h 节点的数值为从图表目测拟合，±2% 误差范围。
-      关键结论——<b>"SunFire C18 在 100h 后保留 >90%，竞品普遍降至 50–70%"</b>——来自 PDF 原文描述。<br>
+      <b>⚠️ 数据说明：</b>PDF p.150 提供趋势图但未列出每个时间点的精确数值。上方曲线中各品牌数值为从图表曲线目测拟合，±3% 误差范围。
+      关键结论——<b>"SunFire C18 在 100h 后保留时间仍保持 90% 以上，而竞品已大幅下降"</b>——从 PDF 图表趋势目测得出。<br>
       <b>PDF 确认的对比品牌：</b>Phenomenex Luna C18(2)、ACE C18、GL Sciences Inertsil ODS-3、YMC-Pro C18、Zorbax Eclipse XDB C18、Purosphere RP-18E、HyPURITY Elite C18。
     </div>
 
@@ -374,7 +374,7 @@
         <div style="font-size:3rem;">☀️</div>
         <h3 style="color:var(--sunfire);">SunFire</h3>
         <p style="font-size:1.1rem; font-weight:600;">实验室的"耐酸战士"</p>
-        <p style="color:var(--sub);">低pH条件下比竞品多活 2–5 倍<br>碱性化合物峰形业内领先<br>批次重现性可靠，QC 首选</p>
+        <p style="color:var(--sub);">低pH条件下寿命显著优于竞品<br>碱性化合物峰形业内领先<br>批次重现性可靠，QC 首选</p>
         <p style="margin-top:8px; font-size:.82rem; color:var(--sub);">
           典型客户：方法开发部门 · QC 实验室 · 合同研究组织 (CRO)
         </p>
@@ -396,8 +396,8 @@
       <div class="spec-card" style="background: var(--sunfire-light);">
         <p style="font-weight:700; color:var(--sunfire); font-size:1.05rem;">标题：你的C18柱又"英年早逝"了吗？</p>
         <p style="margin-top:8px;">低pH条件下，普通C18键合相会快速水解脱落——保留时间漂移、峰形劣化、柱效暴跌。</p>
-        <p style="margin-top:8px;"><b>SunFire C18：80°C 下 1% TFA 连续冲洗 100 小时，保留时间仍保持 90% 以上。</b></p>
-        <p style="margin-top:8px; color:var(--sub);">比 Phenomenex Luna 多扛 2 倍，比 ACE C18 多扛 5 倍。省钱，从换一根真正耐酸的柱子开始。</p>
+        <p style="margin-top:8px;"><b>SunFire C18：80°C 下 1% TFA 连续冲洗 100 小时后，保留时间仍保持 90% 以上（PDF 图表趋势），竞品已大幅衰减。</b></p>
+        <p style="margin-top:8px; color:var(--sub);">SunFire 在低pH下寿命远超竞品，柱子换得少=省钱省事。从换一根真正耐酸的柱子开始。</p>
       </div>
       <div class="spec-card" style="background: var(--atlantis-light);">
         <p style="font-weight:700; color:var(--atlantis); font-size:1.05rem;">标题：极性代谢物"不见了"？不是没有，是柱子没留住。</p>
@@ -442,7 +442,7 @@
           <option value="generic">通用品牌 C18</option>
           <option value="zorbax">Zorbax Eclipse XDB C18</option>
         </select>
-        <p style="font-size:.78rem;color:var(--sub);margin-top:6px;">💡 低pH条件下 SunFire 寿命是竞品的 2-5 倍（来源：PDF p.150 加速老化数据）</p>
+        <p style="font-size:.78rem;color:var(--sub);margin-top:6px;">💡 低pH条件下 SunFire 寿命明显优于竞品（来源：PDF p.150 加速老化图表趋势）</p>
       </div>
       <div class="roi-result">
         <h4 style="margin-bottom:8px;opacity:.8;">🛡️ 切换至 SunFire C18</h4>
@@ -508,7 +508,7 @@
     <div class="footnote footnote-illus" style="max-width:800px;margin:12px auto;">
       <b>ℹ️ 概念说明：</b>此动画为 SunFire 低pH稳定性的概念示意。黄色线条代表 C18 键合相链。
       低 pH（~2.0，80°C）条件下，普通 C18 的键合相快速水解脱落（保留时间下降），而 SunFire 的高密度键合和专利封尾技术显著延缓此过程。
-      PDF p.150 加速老化数据证实：SunFire 100h 后保留 >90%，竞品已降至 50-70%。
+      PDF p.150 加速老化图表趋势显示：SunFire 100h 后保留仍 >90%，而竞品已显著下降。
     </div>
 
     <!-- ====== 11. METHOD TRANSFER CALCULATOR ====== -->
@@ -597,7 +597,7 @@ function showResult() {
   if (ch === 'lowph' || ch === 'routine') {
     product = 'SunFire'; badge = '☀️'; tagClass = 'tag-sunfire'; chemistry = 'C18';
     desc = ch === 'lowph'
-      ? 'SunFire C18 在低pH条件下表现出卓越的稳定性——80°C、1% TFA 加速老化 100 小时后保留时间仍保持 >90%。远超 Phenomenex Luna C18(2)、ACE C18 等竞品。是 TFA/甲酸方法开发的理想选择。'
+      ? 'SunFire C18 在低pH条件下表现出卓越的稳定性——80°C、1% TFA 加速老化 100 小时后保留时间仍保持 90% 以上，明显优于 Phenomenex Luna C18(2)、ACE C18 等竞品。是 TFA/甲酸方法开发的理想选择。'
       : 'SunFire C18 是实验室最可靠的"主力柱"。高比表面积（340 m²/g）、优异的批次重现性和对称峰形，适合常规 QC 检测和方法验证。';
     if (ins === 'hplc')      { particle = '5 μm';  colDim = '4.6 × 150 mm';     pn = '186002559'; }
     else if (ins === 'uhplc'){ particle = '2.5 μm'; colDim = '4.6 × 50 mm';      pn = '186003417'; }
@@ -631,53 +631,62 @@ function showResult() {
 }
 
 // ==================== DURABILITY CHART (SVG) ====================
+// Data recreated from PDF p.150 chart — Y-axis range 60%–110% matching the PDF
 (function() {
   const svg = document.getElementById('durabilityChart');
   const W = 750, H = 340, pad = {t:30, r:160, b:55, l:55};
   const pw = W - pad.l - pad.r, ph = H - pad.t - pad.b;
 
-  // Fitted data from PDF chart p.150 (目测拟合 ±2%)
+  // Y-axis: 60%–110% (matching PDF chart). Values fitted from chart curves (±3%)
+  const yMin = 60, yMax = 110, yRange = yMax - yMin;
   const brands = [
-    { name:'SunFire C18',              color:'#E8750C', data:[100,99,98,97,96,95,94,93,92,91,90], w:3 },
-    { name:'Phenomenex Luna C18(2)',   color:'#8e44ad', data:[100,95,88,78,67,57,48,40,33,27,22], w:2 },
-    { name:'ACE C18',                  color:'#2980b9', data:[100,93,84,72,59,48,38,29,22,16,12], w:2 },
-    { name:'GL Sci. Inertsil ODS-3',   color:'#c0392b', data:[100,94,86,76,65,54,43,33,24,17,11], w:2 },
-    { name:'Agilent Zorbax Eclipse XDB', color:'#27ae60', data:[100,96,90,82,73,63,53,43,34,26,19], w:2 },
+    { name:'SunFire C18',              color:'#E8750C', data:[100,100,99,99,99,98,98,98,98,97,97], w:3 },
+    { name:'Phenomenex Luna C18(2)',   color:'#8e44ad', data:[100,97,93,89,85,82,79,76,73,70,68], w:2 },
+    { name:'ACE C18',                  color:'#2980b9', data:[100,96,91,87,83,79,75,72,68,65,62], w:2 },
+    { name:'GL Sci. Inertsil ODS-3',   color:'#c0392b', data:[100,96,91,86,81,77,73,69,66,63,61], w:2 },
+    { name:'Agilent Zorbax Eclipse XDB', color:'#27ae60', data:[100,98,95,92,89,86,82,79,76,73,70], w:2 },
   ];
 
+  // Helper: map data value (60-110 range) to Y coordinate
+  function yPos(val) { return pad.t + ph * (1 - (val - yMin) / yRange); }
+
   let html = '';
-  // Grid
-  for (let i = 0; i <= 10; i++) {
-    const y = pad.t + ph*i/10, x = pad.l + pw*i/10;
+  // Horizontal grid lines at each 10% mark
+  for (let pct = 60; pct <= 110; pct += 10) {
+    const y = yPos(pct);
     html += `<line x1="${pad.l}" y1="${y}" x2="${W-pad.r}" y2="${y}" stroke="#eee" stroke-width="1"/>`;
+  }
+  // Vertical grid lines
+  for (let i = 0; i <= 10; i++) {
+    const x = pad.l + pw*i/10;
     html += `<line x1="${x}" y1="${pad.t}" x2="${x}" y2="${H-pad.b}" stroke="#eee" stroke-width="1"/>`;
   }
   // Axes
   html += `<line x1="${pad.l}" y1="${pad.t}" x2="${pad.l}" y2="${H-pad.b}" stroke="#bbb" stroke-width="1.5"/>`;
   html += `<line x1="${pad.l}" y1="${H-pad.b}" x2="${W-pad.r}" y2="${H-pad.b}" stroke="#bbb" stroke-width="1.5"/>`;
 
-  // Y labels
-  for (let i = 0; i <= 10; i++) {
-    const y = pad.t + ph*i/10;
-    html += `<text x="${pad.l-8}" y="${y+4}" text-anchor="end" font-size="11" fill="#888">${100-i*10}%</text>`;
+  // Y labels (60%–110%)
+  for (let pct = 60; pct <= 110; pct += 10) {
+    const y = yPos(pct);
+    html += `<text x="${pad.l-8}" y="${y+4}" text-anchor="end" font-size="11" fill="#888">${pct}%</text>`;
   }
+  // 100% reference line
+  const y100 = yPos(100);
+  html += `<line x1="${pad.l}" y1="${y100}" x2="${W-pad.r}" y2="${y100}" stroke="#27ae60" stroke-width="1" stroke-dasharray="6,3"/>`;
+
   // X labels
   for (let i = 0; i <= 10; i++) {
     const x = pad.l + pw*i/10;
     html += `<text x="${x}" y="${H-pad.b+16}" text-anchor="middle" font-size="11" fill="#888">${i*10}h</text>`;
   }
   html += `<text x="${W/2}" y="${H-6}" text-anchor="middle" font-size="11" fill="#888">80°C, 1% TFA 加速老化时间 →</text>`;
-  html += `<text x="18" y="${H/2}" text-anchor="middle" font-size="11" fill="#888" transform="rotate(-90,18,${H/2})">相对初始保留时间</text>`;
-
-  // Key milestone line at 90%
-  const y90 = pad.t + ph*0.1;
-  html += `<line x1="${pad.l}" y1="${y90}" x2="${W-pad.r}" y2="${y90}" stroke="#27ae60" stroke-width="1" stroke-dasharray="6,3"/>`;
+  html += `<text x="18" y="${H/2}" text-anchor="middle" font-size="11" fill="#888" transform="rotate(-90,18,${H/2})">相对初始保留时间 %</text>`;
 
   // Data lines
   brands.forEach(b => {
     let d = '';
     b.data.forEach((val, i) => {
-      const x = pad.l + pw*i/(b.data.length-1), y = pad.t + ph*(1 - val/100);
+      const x = pad.l + pw*i/(b.data.length-1), y = yPos(val);
       d += (i===0?'M':'L') + x.toFixed(1) + ',' + y.toFixed(1);
     });
     html += `<path d="${d}" stroke="${b.color}" stroke-width="${b.w}" fill="none" stroke-linejoin="round" stroke-linecap="round"/>`;
@@ -685,7 +694,7 @@ function showResult() {
 
   // Dots on SunFire line
   brands[0].data.forEach((val, i) => {
-    const x = pad.l + pw*i/(brands[0].data.length-1), y = pad.t + ph*(1 - val/100);
+    const x = pad.l + pw*i/(brands[0].data.length-1), y = yPos(val);
     html += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3" fill="${brands[0].color}"/>`;
   });
 
@@ -696,8 +705,8 @@ function showResult() {
     html += `<text x="${lx+28}" y="${ly+4}" font-size="11" fill="#333">${b.name}</text>`;
   });
 
-  // Annotation: ">90% at 100h"
-  html += `<text x="${pad.l + pw}" y="${y90 - 8}" text-anchor="end" font-size="11" fill="#27ae60" font-weight="bold">SunFire >90% @ 100h ✅</text>`;
+  // Annotation
+  html += `<text x="${pad.l + pw}" y="${yPos(97) - 8}" text-anchor="end" font-size="11" fill="#E8750C" font-weight="bold">SunFire ~98% @ 100h ⚠️ 目测</text>`;
 
   svg.innerHTML = html;
 })();
@@ -917,13 +926,14 @@ function updateROI() {
   document.getElementById('phVal').textContent = phLabel;
 
   // Lifetime multiplier based on pH (lower pH = bigger SunFire advantage)
+  // Conservative estimates based on PDF p.150 chart trend
   let baseMult;
-  if (ph <= 2) baseMult = 6;
-  else if (ph <= 2.5) baseMult = 5;
-  else if (ph <= 3) baseMult = 4;
-  else if (ph <= 3.5) baseMult = 3;
-  else if (ph <= 4.5) baseMult = 2.5;
-  else baseMult = 2;
+  if (ph <= 2) baseMult = 3;
+  else if (ph <= 2.5) baseMult = 2.5;
+  else if (ph <= 3) baseMult = 2;
+  else if (ph <= 3.5) baseMult = 1.8;
+  else if (ph <= 4.5) baseMult = 1.5;
+  else baseMult = 1.3;
 
   // Adjust by competitor based on PDF chart data
   const compAdj = { luna: 1.0, ace: 1.4, generic: 1.5, zorbax: 1.1 };
@@ -1123,7 +1133,7 @@ updateROI(); // initial call
   }
 
   function getChainsRemaining(time, isSunfire) {
-    // SunFire degrades much slower (based on PDF: >90% at 100h vs 20-50% for competitors)
+    // SunFire degrades much slower (PDF chart trend: SunFire stays ~98% at 100h, competitors drop to 60-70%)
     const sunfireRate = 0.0008;   // ~92% at 100h
     const genericRate = 0.008;    // ~45% at 100h
     const rate = isSunfire ? sunfireRate : genericRate;
